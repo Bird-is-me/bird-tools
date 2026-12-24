@@ -1,0 +1,398 @@
+BIRD TOOLS — FEATURE EXPANSION PROMPT
+
+VS CODE-STYLE IDE • DEPLOYMENT • WEBSITE BUILDER
+
+Add the following three complete modules to the existing Bird Tools
+project. These are additions to the existing platform, not replacements
+for its current Assistant, Chat, Image, Agents, Developer Tools,
+Workspace, Files, Settings, authentication, and database modules.
+
+Build real, usable functionality. Do not create decorative-only pages,
+fake buttons, simulated deployments, or pretend-success states.
+
+------------------------------------------------------------------------
+
+1. BIRD IDE — VS CODE-STYLE DEVELOPMENT ENVIRONMENT
+
+Create a full browser-based IDE inspired by the workflow and usability
+of Visual Studio Code. Do not copy Microsoft’s proprietary branding,
+logos, or assets. Use Bird Tools branding.
+
+IDE Layout
+
+Desktop: - Activity bar on the far left. - File Explorer sidebar. -
+Editor tab bar. - Main code editor. - Optional bottom panel. - Status
+bar. - Command/search interface. - Resizable panels. - Collapsible
+sidebar and panels.
+
+Mobile: - Responsive editor layout. - Compact file navigation. -
+Touch-friendly tabs and controls. - Panels shown through drawers or
+switchable views. - Do not force a desktop-only layout on narrow
+screens.
+
+Editor Features
+
+Use Monaco Editor or CodeMirror 6.
+
+Implement: - Syntax highlighting. - Language detection and manual
+language selection. - Autocomplete and snippets where supported. - Line
+numbers. - Minimap where supported. - Multiple editor tabs. - Split
+editor views. - Find and replace. - Go to line. - Bracket matching. -
+Indentation controls. - Code folding. - Formatting through configured
+formatters. - Light and dark editor themes. - Unsaved-change
+indicators. - Save and Save As. - Keyboard shortcuts. - Context menus. -
+File rename and delete. - Error and diagnostic markers where language
+services are available.
+
+Support editing for: HTML, CSS, JavaScript, TypeScript, JSX, TSX, JSON,
+Markdown, Python, PHP, Java, C, C++, C#, Go, Rust, SQL, YAML, XML,
+Shell, and Bird SL, Bird SLR, and Bird SLRP.
+
+Do not claim language-server, autocomplete, linting, or execution
+support unless it is actually configured.
+
+Explorer
+
+Implement: - Open folder/project. - Nested folders. - Create file. -
+Create folder. - Rename. - Delete with confirmation. - Move files. -
+Search files. - Upload and download. - Refresh explorer. - Recent
+projects. - Workspace persistence.
+
+Bottom Panel
+
+Provide switchable tabs: - Terminal. - Problems. - Output. - Debug
+Console. - Preview.
+
+Terminal requirements: - Use a secure, isolated execution environment or
+a properly configured remote terminal service. - Do not expose the host
+machine shell to untrusted users. - Enforce execution time, memory, CPU,
+filesystem, and network restrictions. - Show clear errors when terminal
+execution is unavailable. - Never execute arbitrary submitted code
+directly inside the main application server.
+
+Run and Preview
+
+Support safe preview and execution based on configured runtimes.
+
+For web projects: - Run HTML/CSS/JavaScript previews in an isolated
+sandbox. - Refresh preview. - Open preview in a separate tab. - Show
+runtime errors. - Support responsive preview sizes.
+
+For other languages: - Enable Run only when a secure runtime is
+configured. - Show setup instructions when a runtime is unavailable.
+
+Source Control Interface
+
+Provide a Git-inspired interface only if a real Git integration is
+implemented: - Changed files. - Diff viewer. - Commit changes. - Branch
+selector. - Pull and push. - Repository status.
+
+Use secure Git provider authorization. Do not expose access tokens in
+the browser. If Git integration is not configured, show an honest
+unavailable/setup state.
+
+------------------------------------------------------------------------
+
+2. BIRD DEPLOY — DEPLOYMENT PLATFORM
+
+Create a deployment management module named Bird Deploy.
+
+Dashboard
+
+Display: - Projects. - Latest deployments. - Deployment status. -
+Production URL. - Preview URL. - Build time. - Framework. - Last
+deployment time. - Deployment history. - Failed deployment information.
+
+Supported Project Types
+
+Design an adapter-based deployment system for: - Static
+HTML/CSS/JavaScript websites. - React. - Next.js. - Vite. - Other
+supported Node.js frameworks when configured.
+
+Clearly show which frameworks and build settings are actually supported
+by the connected deployment provider.
+
+Deployment Workflow
+
+Implement: 1. Select an existing Bird Workspace project or connect a Git
+repository. 2. Select deployment provider. 3. Select branch when using
+Git. 4. Configure build command. 5. Configure output directory. 6.
+Configure install command when required. 7. Configure environment
+variables securely. 8. Review deployment settings. 9. Start deployment.
+10. Display real build logs and deployment status. 11. Display the
+resulting URL only after the provider confirms success.
+
+Deployment Features
+
+-   Create deployment.
+-   Redeploy.
+-   Cancel deployment when supported.
+-   View build logs.
+-   View deployment details.
+-   View deployment history.
+-   Set production deployment.
+-   Create preview deployments.
+-   Roll back to a previous successful deployment when supported.
+-   Delete deployment when supported.
+-   Configure custom domain when provider supports it.
+-   Configure environment variables.
+-   Configure project build settings.
+
+Provider Integration
+
+Use a provider adapter architecture.
+
+Allow integrations such as Vercel or other providers through their
+official APIs and authorization flows.
+
+Requirements: - Real provider authentication. - Server-side token
+storage. - Encrypted secrets. - Scoped permissions. - Deployment status
+polling or provider webhooks where supported. - Error handling. -
+Rate-limit handling. - Audit logs for deployment actions.
+
+Do not invent deployment URLs, build logs, provider status, or
+successful results.
+
+If no provider is connected, show a setup screen and explain what is
+required.
+
+Deployment Safety
+
+-   Never expose provider tokens in frontend code.
+-   Never expose secret environment variables in logs.
+-   Validate project ownership before deployment.
+-   Restrict deployment actions to authorized users.
+-   Validate build settings.
+-   Do not allow arbitrary deployment targets or server-side request
+    forgery.
+-   Record deployment events.
+
+------------------------------------------------------------------------
+
+3. BIRD WEBSITE BUILDER — CREATE WEBSITE
+
+Create a visual website creation tool named Bird Website Builder.
+
+The goal is to let users create, edit, preview, and deploy websites from
+Bird Tools.
+
+Website Builder Interface
+
+Use a visual editor with: - Left component panel. - Central website
+canvas. - Right properties panel. - Top toolbar. - Page and section
+navigation. - Responsive preview controls.
+
+Creation Methods
+
+Offer three creation modes:
+
+A. Visual Builder - Drag and drop components. - Add sections. - Reorder
+sections. - Edit text. - Replace images. - Configure links. - Change
+layout. - Adjust spacing. - Configure colors and typography.
+
+B. Code Editor - Edit HTML. - Edit CSS. - Edit JavaScript. - View
+generated project files. - Switch between visual and code editing when
+supported. - Preserve user changes when switching modes.
+
+C. AI Website Generation - Describe the website in natural language. -
+Select website category. - Select a starting layout. - Generate page
+structure and code through a configured AI provider. - Preview generated
+output. - Edit before saving. - Never claim generation succeeded if no
+AI provider is configured.
+
+Website Templates
+
+Create starter templates for: - Portfolio. - Business. - Landing Page. -
+Documentation. - Blog. - Product Page. - Personal Website. - Developer
+Portfolio. - Dashboard. - Online Store UI.
+
+Templates should be editable starting points. Do not claim payment
+processing, e-commerce checkout, or other backend services work unless
+implemented and configured.
+
+Visual Components
+
+Provide reusable components: - Navbar. - Hero. - Heading. - Paragraph. -
+Image. - Button. - Link. - Card. - Feature Grid. - Gallery. - Pricing
+Section. - Testimonials. - FAQ. - Contact Form. - Footer. - Divider. -
+Container. - Columns.
+
+Page Management
+
+Implement: - Create page. - Rename page. - Duplicate page. - Delete
+page. - Set homepage. - Page navigation. - Page metadata. -
+Page-specific SEO settings.
+
+Styling Controls
+
+Allow users to configure: - Colors. - Background. - Typography. - Font
+size. - Font weight. - Width. - Height. - Padding. - Margin. - Border. -
+Border radius. - Alignment. - Grid and flex layouts. - Responsive
+breakpoints.
+
+Responsive Preview
+
+Provide: - Mobile preview. - Tablet preview. - Desktop preview. - Canvas
+zoom. - Preview refresh.
+
+The preview must reflect the actual saved website project.
+
+Website Files
+
+Generate a standard project structure, for example:
+
+website-project/ index.html pages/ assets/ styles/ global.css scripts/
+main.js components/ project.json
+
+Use a structure appropriate to the selected framework. Do not force
+static HTML structure on React or Next.js projects.
+
+Website Actions
+
+Implement: - New Website. - Save. - Save As. - Preview. - Export ZIP. -
+Open in Bird IDE. - Deploy with Bird Deploy. - Duplicate Website. -
+Delete Website.
+
+ZIP export must contain the actual project files, not a placeholder
+archive.
+
+------------------------------------------------------------------------
+
+4. INTEGRATION BETWEEN THE THREE MODULES
+
+The three modules must work together.
+
+Bird IDE + Bird Workspace
+
+-   Open any authorized Workspace project in Bird IDE.
+-   Save editor changes to the project.
+-   Keep file structure synchronized.
+-   Support project import and export.
+-   Warn about unsaved changes.
+
+Website Builder + Bird IDE
+
+-   Open a website in the visual builder.
+-   Open the same project in Bird IDE.
+-   Keep source files synchronized.
+-   Preserve valid user edits.
+-   Show conflict warnings when the same file changes in both editors.
+-   Do not silently overwrite user changes.
+
+Website Builder + Bird Deploy
+
+-   Deploy a website directly from the builder.
+-   Select a deployment provider.
+-   Configure build settings.
+-   Show deployment progress.
+-   Display the confirmed production URL.
+-   Provide a link to deployment details.
+
+Bird IDE + Bird Deploy
+
+-   Deploy the currently opened project.
+-   Select a branch or project version when supported.
+-   Show build logs.
+-   Open the deployed website after confirmed success.
+
+All integrations must enforce user ownership and permissions.
+
+------------------------------------------------------------------------
+
+5. NEW NAVIGATION AND ROUTES
+
+Add these sidebar items:
+
+-   Bird IDE
+-   Website Builder
+-   Bird Deploy
+
+Create routes:
+
+/ide /ide/projects /ide/editor /ide/terminal /ide/settings
+
+/website-builder /website-builder/new /website-builder/templates
+/website-builder/projects /website-builder/editor
+/website-builder/preview
+
+/deploy /deploy/projects /deploy/new /deploy/history /deploy/settings
+/deploy/providers
+
+Use appropriate project IDs and authorization checks for
+project-specific routes.
+
+------------------------------------------------------------------------
+
+6. DATABASE ADDITIONS
+
+Extend the existing Prisma schema with suitable models for:
+
+-   IDE Workspaces.
+-   Editor Sessions.
+-   Open Editor Tabs.
+-   Website Projects.
+-   Website Pages.
+-   Website Components.
+-   Website Assets.
+-   Website Versions.
+-   Deployment Providers.
+-   Deployment Projects.
+-   Deployments.
+-   Deployment Logs.
+-   Deployment Domains.
+-   Deployment Environment Variables.
+
+Requirements: - Proper relations. - User ownership. - Indexes. -
+Validation. - Migrations. - Secure secret handling.
+
+Do not store plaintext provider tokens or secret environment variables.
+
+------------------------------------------------------------------------
+
+7. QUALITY AND ACCEPTANCE TESTS
+
+Before declaring these modules complete, verify:
+
+IDE: - Open a project. - Create and edit a file. - Save changes. -
+Reopen the project. - Confirm changes persist. - Preview a supported web
+project. - Verify unsupported runtimes show an honest setup message.
+
+Website Builder: - Create a website. - Add and edit components. -
+Reorder sections. - Create multiple pages. - Save and reload. - Preview
+on mobile and desktop. - Export a valid project archive. - Open the
+project in Bird IDE.
+
+Deploy: - Connect a real provider. - Validate provider authorization. -
+Deploy a supported test project. - Display actual build logs. - Display
+the confirmed deployment URL. - Handle failed deployment. - Verify
+secrets are not exposed.
+
+Integration: - Open a website project in Bird IDE. - Save changes and
+verify synchronization. - Deploy the same project. - Verify project
+ownership restrictions.
+
+Do not mark a test as passed unless it has actually been run.
+
+------------------------------------------------------------------------
+
+8. FINAL REQUIREMENTS
+
+Add these modules to the existing Bird Tools platform:
+
+1.  Bird IDE — VS Code-style browser IDE.
+2.  Bird Deploy — real deployment management.
+3.  Bird Website Builder — visual and code-based website creation.
+
+Maintain the existing Bird Tools design system: - Black. - Gray. -
+White. - Minimal. - Professional. - Responsive. - No futuristic styling.
+
+Use reusable components, clean TypeScript architecture, secure APIs,
+real database persistence, and clear error handling.
+
+Do not remove or break existing Bird Tools modules.
+
+Implement the three modules in stages, test each stage, and continue
+until all requested features are implemented or clearly documented as
+requiring external provider configuration.
+
+PROJECT: BIRD TOOLS FEATURE EXPANSION: IDE + DEPLOY + WEBSITE BUILDER
